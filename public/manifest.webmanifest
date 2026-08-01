@@ -1,14 +1,19 @@
 {
-  "name": "Developer Notes",
-  "short_name": "DevNotes",
-  "description": "Self-care loop for developers — eat, sleep, love yourself, repeat.",
-  "start_url": "/",
+  "id": "/",
+  "name": "Poznámky — Developer Notes",
+  "short_name": "Poznámky",
+  "description": "Poznámky v štýle Apple Notes. Offline PWA s localStorage až 5 MB na zariadení.",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0A1628",
-  "theme_color": "#0A1628",
+  "display_override": ["standalone", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "sk",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "/icons/icon-192.png",
@@ -27,6 +32,27 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Nová poznámka",
+      "short_name": "Nová",
+      "description": "Vytvoriť novú poznámku",
+      "url": "/?action=new",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

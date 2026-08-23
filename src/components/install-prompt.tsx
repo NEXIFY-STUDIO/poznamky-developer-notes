@@ -61,7 +61,6 @@ export function InstallPrompt() {
     window.addEventListener("beforeinstallprompt", onBip);
     window.addEventListener("appinstalled", onInstalled);
 
-    // iOS: no beforeinstallprompt — show manual steps
     if (isIos()) {
       const t = window.setTimeout(() => setShow(true), 1600);
       return () => {
@@ -71,7 +70,6 @@ export function InstallPrompt() {
       };
     }
 
-    // Desktop/Android without bip yet: still offer install entry after delay
     const t = window.setTimeout(() => {
       if (!isStandalone()) setShow(true);
     }, 4000);
@@ -104,11 +102,6 @@ export function InstallPrompt() {
       setDeferred(null);
       return;
     }
-    if (isIos()) {
-      setIosHelp(true);
-      return;
-    }
-    // Fallback: open help text
     setIosHelp(true);
   }, [deferred]);
 
@@ -117,14 +110,15 @@ export function InstallPrompt() {
 
   return (
     <div
-      className="pointer-events-auto fixed inset-x-0 bottom-0 z-50 px-4"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-4"
       style={{
+        // Leave room for yellow compose FAB (right side)
         paddingBottom: "max(5.75rem, calc(env(safe-area-inset-bottom) + 4.5rem))",
       }}
       role="dialog"
       aria-label="Inštalácia aplikácie"
     >
-      <div className="mx-auto max-w-md overflow-hidden rounded-2xl border border-separator bg-surface/95 shadow-[0_16px_48px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+      <div className="pointer-events-auto mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-separator bg-surface/95 shadow-[0_16px_48px_rgba(0,0,0,0.55)] backdrop-blur-xl">
         <div className="flex items-start gap-3 px-4 pt-4">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-fg">
             <Download className="h-5 w-5" aria-hidden />
@@ -177,9 +171,7 @@ export function InstallPrompt() {
                     Menu prehliadača (⋮ alebo ⋯) →{" "}
                     <strong className="text-fg">Nainštalovať aplikáciu</strong>
                   </li>
-                  <li>
-                    Alebo ikona inštalácie v adresnom riadku
-                  </li>
+                  <li>Alebo ikona inštalácie v adresnom riadku</li>
                 </>
               )}
             </ol>
@@ -205,7 +197,11 @@ export function InstallPrompt() {
             onClick={() => void install()}
             className="h-11 flex-[1.3] rounded-xl bg-accent text-[0.9375rem] font-semibold text-accent-fg active:opacity-90"
           >
-            {deferred ? "Inštalovať" : isIos() ? "Ako na iPhone" : "Ako nainštalovať"}
+            {deferred
+              ? "Inštalovať"
+              : isIos()
+                ? "Ako na iPhone"
+                : "Ako nainštalovať"}
           </button>
         </div>
       </div>
@@ -213,7 +209,6 @@ export function InstallPrompt() {
   );
 }
 
-/** Compact header button for install */
 export function InstallHeaderButton() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(
     null,

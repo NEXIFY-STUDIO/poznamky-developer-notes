@@ -1,5 +1,5 @@
 {
-  "name": "app-builder-workspace",
+  "name": "developer-notes-pwa",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -88,6 +88,8 @@
     "typescript": "^5.7.0",
     "typescript-eslint": "^8.56.1",
     "vite": "^8.1.0"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
-
